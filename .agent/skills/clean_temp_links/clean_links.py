@@ -34,6 +34,11 @@ def clean_links(file_path):
                 if next_url == curr_url:
                     break
                 curr_url = next_url
+            # Strip tracking query parameters for futunn.com links
+            parsed = urllib.parse.urlsplit(curr_url)
+            if parsed.netloc == 'futunn.com' or parsed.netloc.endswith('.futunn.com'):
+                curr_url = urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, '', ''))
+
             return f"[{text}]({curr_url})"
         except Exception:
             return m.group(0) # Return original if decode fails
